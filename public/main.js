@@ -9,7 +9,53 @@ document.documentElement.classList.add("js");
 /* ---------- Données des projets (du plus récent au plus ancien) ----------
    img : photos facultatives (dans public/assets), affichées sur la carte et dans la fiche. */
 const PROJECTS = [
-  { t: "NOCTURA", aw: "Lauréat · 3e place, Ocean Hackathon #10 Toulon", d: "Oct. 2026 · 48 h", c: ["soft", "ia"],
+  { t: "Assistant IA pour mécaniciens de course", aw: "1er Hackathon IA ISEN · CHEOPS Technology, HPE × NVIDIA", d: "10 déc. 2026 · 1 journée", c: ["ia", "soft", "hack"],
+    s: ["RAG", "LLM Qwen", "GPU NVIDIA", "VM GCP", "Ingestion de documents", "Métadonnées", "Indexation"],
+    img: [["assets/hackathon-ia-equipe.jpg", "Tous les participants du premier Hackathon IA de l'ISEN, avec CHEOPS Technology", "center 55%"],
+          ["assets/hackathon-ia-pitch.jpg", "Notre pitch au lab' smart energy : la préparation de la documentation, la partie que j'ai portée"],
+          ["assets/hackathon-ia-sujet.jpg", "Le sujet du Grand Prix : un assistant qui n'invente jamais"]],
+    p: "Sur un stand de course, un mécanicien ou un ingénieur doit retrouver vite une procédure, un réglage, une donnée de télémétrie ou une consigne de sécurité, dans une documentation éparpillée en une centaine de fichiers.",
+    so: "Un assistant conversationnel construit de bout en bout en une journée : il répond en langage naturel uniquement à partir d'une base de 136 fichiers (HTML, PDF, images), cite ses sources, refuse les questions hors sujet et n'hallucine pas. Le LLM Qwen tourne sur des machines virtuelles GPU NVIDIA, d'abord en dev puis en production.",
+    r: "J'ai pris en charge la préparation des documents et toute la partie RAG : ingestion des 136 fichiers, découpage, ajout des métadonnées et indexation. Le reste de l'équipe a relié le RAG au LLM, réalisé la page web et mené les tests.",
+    l: "Un RAG ne vaut que ce que vaut sa base : la façon de découper les documents et les métadonnées qu'on y attache décident de la qualité et de la traçabilité des réponses. J'ai aussi vécu une vraie mise en production en temps limité, sur deux environnements séparés." },
+  { t: "Junior ISEN Méditerranée · Pôle Études", aw: "Responsable du pôle Études", d: "Depuis 2026", c: ["eng"],
+    s: ["Gestion de projet", "Cahier des charges", "Relation client", "Suivi de missions", "Coordination d'équipe", "Qualité"],
+    p: "La Junior-Entreprise réalise des missions pour de vrais clients, menées par des étudiants. Chaque mission doit être cadrée, staffée, suivie et livrée en respectant le cahier des charges, les délais et les engagements contractuels.",
+    so: "J'organise le pôle autour des 4 temps d'une mission : prise en charge et cadrage avec le pôle Commercial, lancement avec les profils transmis par le pôle Recrutement, suivi régulier de l'avancement avec les intervenants et le client, puis livraison relue par le pôle Audit & Qualité et bilan de mission. Pour cela, je mets en place un dossier partagé, un tableau et un planning de suivi des missions, des modèles de cahier des charges et de compte rendu, et une fiche à remplir par les étudiants recrutés.",
+    r: "Je pilote le pôle Études avec mon second. Au premier semestre, nous avons construit les outils, identifié les intervenants et commencé les entretiens avec le pôle Recrutement. Les premières missions démarrent en février 2027, et une petite plateforme web de gestion des missions est en préparation.",
+    l: "Coordonner plusieurs pôles qui dépendent les uns des autres, garder une trace de chaque décision pour faciliter les passations, et anticiper les retards plutôt que les subir. C'est le métier de chef de projet vu côté client." },
+  { t: "Tetris au frais · 24 Ori pà inventà", aw: "Hackathon d'innovation 24 h · Ajaccio (Corse)", d: "26 – 27 nov. 2026 · 24 h", c: ["hack"],
+    s: ["Design thinking", "Idéation", "Étude de faisabilité", "Innovation", "Pitch", "Marketing"],
+    img: [["assets/ajaccio-equipe.jpg", "Avec mon équipe pendant les 24 heures d'Ajaccio", "center 35%"],
+          ["assets/ajaccio-sujet.jpg", "Le défi d'Atelier Corse Fruits et Légumes : « Tetris au frais »"],
+          ["assets/ajaccio-isen.jpg", "La délégation de l'ISEN Méditerranée à Ajaccio"],
+          ["assets/ajaccio-affiche.jpg", "Devant l'affiche de la 4e édition de 24 Ori pà inventà"]],
+    p: "Atelier Corse Fruits et Légumes stocke ses fruits en chambre froide. Comment anticiper les arrivées, la production et les livraisons pour gagner de la place, du temps et limiter les pertes ?",
+    so: "Nous avons imaginé un système de rails motorisés autonomes, avec une IA embarquée reliée au logiciel que l'entreprise utilise déjà. À l'arrivée d'une livraison de fruits, l'IA prédit où déposer chaque cagette, à partir de 7 ans de données historiques, pour limiter au maximum les déplacements de cagettes par la suite. Pour les commandes du jour, elle prépare les sorties à l'avance : le rail calcule le chemin le plus simple, déplace ce qui gêne, récupère la cagette puis remet tout en place. Il s'agit d'un concept : le défi demandait une idée innovante, jugée sur l'innovation et sur le marketing, pas un prototype.",
+    r: "Avec mon équipe, en 24 heures : compréhension du besoin de l'entreprise, recherche d'une solution innovante, étude de sa faisabilité, puis construction du pitch final devant le jury.",
+    l: "La démarche de design thinking, présentée en ouverture de l'événement : partir du problème réel de l'utilisateur avant de penser technique, puis s'appuyer sur ses outils et ses données existantes plutôt que tout remplacer. Et convaincre en quelques minutes un jury qui juge autant la valeur marché que l'idée." },
+  { t: "Cours · Machine Learning", aw: "ISEN Méditerranée · Foundations and Practice", d: "Déc. 2026", c: ["cours", "ia"],
+    s: ["Python", "Pandas", "Machine learning", "GitHub"],
+    lk: [["https://github.com/Lyne-vanelle/Machine-Learning-foundation-and-practice", "Mon dépôt du cours sur GitHub"]],
+    p: "Passer des notions d'IA à la pratique du machine learning sur de vrais jeux de données.",
+    so: "Exercices pratiques, dont le cas Titanic : exploration et nettoyage des données, préparation des variables et entraînement de modèles de prédiction.",
+    r: "Je réalise les exercices et je versionne tout le travail du cours dans mon dépôt GitHub.",
+    l: "La démarche complète d'un projet de ML : comprendre et préparer les données avant de choisir un modèle, puis évaluer honnêtement ses résultats." },
+  { t: "Cours · APIs et microservices", aw: "ISEN Méditerranée · labs en solo", d: "Nov. – déc. 2026", c: ["cours", "soft"],
+    s: ["Python", "FastAPI", "Architecture hexagonale", "OpenAPI", "Prism", "Spectral", "Postman", "Schemathesis", "Keycloak", "MongoDB", "RabbitMQ", "GitLab CI"],
+    lk: [["https://gitlab.com/Lyne-vanelle/isen-toulon-clinic", "Mon fork de la clinique sur GitLab"],
+         ["https://gitlab.com/Lyne-vanelle/isen-toulon-consultations", "Mon service Consultations sur GitLab"]],
+    p: "Construire le système d'information d'une clinique médicale en microservices : patients, rendez-vous, consultations, sécurité et notifications.",
+    so: "À partir d'un service FastAPI en architecture hexagonale, j'ai fait évoluer la clinique lab après lab : API Patients conçue en API First (contrat OpenAPI, mock Prism, règles Spectral), service Appointments avec tests de contrat Schemathesis, sécurisation par Keycloak (rôles médecin et patient), découpage du domaine en contextes, service Consultations sur MongoDB avec un pipeline GitLab CI au vert, appels synchrones entre services, puis messages asynchrones avec RabbitMQ.",
+    r: "J'ai mené tous les labs en solo sur mes propres forks GitLab, en documentant chaque étape (progression, sécurité, frontières du domaine) dans le dépôt.",
+    l: "Écrire le contrat avant le code, tester une API contre son contrat, protéger des routes avec OAuth2 / OpenID Connect, tracer les frontières entre services, et choisir entre appel synchrone et message asynchrone en pensant d'abord aux pannes." },
+  { t: "Cours · FreeRTOS sur STM32", aw: "ISEN Méditerranée · TP sur carte", d: "Nov. 2026", c: ["cours", "emb"],
+    s: ["C", "FreeRTOS", "STM32", "B-U585I-IOT02A", "STM32CubeIDE", "Accéléromètre", "Gyroscope", "UART"],
+    p: "Maîtriser un système d'exploitation temps réel sur une vraie carte IoT, avec ses capteurs.",
+    so: "Une série de TP sur la carte STM32 B-U585I-IOT02A jusqu'au TP05 : une valise de transport instrumentée qui surveille ses conditions de transport grâce à l'accéléromètre, au gyroscope et aux autres capteurs de la carte, avec un affichage série.",
+    r: "J'ai réalisé les TP sous STM32CubeIDE, de la configuration des tâches à la lecture des capteurs.",
+    l: "Découper un programme embarqué en tâches, les synchroniser et partager les données entre elles sans conflit. C'est la base de mes balises PyroSentinel." },
+  { t: "NOCTURA", aw: "Lauréat · 3e place, Ocean Hackathon #10 Toulon", d: "Oct. 2026 · 48 h", c: ["soft", "ia", "hack"],
     s: ["Python", "FastAPI", "API REST", "Télérelève", "IA", "Traçabilité"],
     img: [["assets/noctura-equipe.jpg", "Mon équipe NOCTURA, et notre pitch devant le jury de l'Ocean Hackathon 2026"],
           ["assets/ocean-hackathon-2026.jpg", "Avec tous les participants de l'Ocean Hackathon 2026"]],
@@ -21,7 +67,7 @@ const PROJECTS = [
     p: "Après un feu de broussailles, des poches de braises peuvent rester enfouies sous terre. La surveillance repose sur des rondes visuelles, sans mesure objective ni historique géolocalisé, et le feu peut reprendre.",
     so: "Des balises IoT déposées sur les zones brûlées mesurent la température du sol, l'humidité et le CO, et classent chaque zone en vert, jaune ou rouge. Elles transmettent leurs mesures en Wi-Fi à une plateforme web cartographique, qui conserve l'historique et déclenche une alerte quand la température et le CO dépassent leurs seuils. Prototype fonctionnel visé pour le 15 décembre 2026.",
     r: "Chef de projet et responsable de la communication hardware / software : je conçois la liaison entre les capteurs des balises et la plateforme web, et je pilote l'équipe, le cadrage et les jalons, pour les sapeurs-pompiers (SDIS, DFCI)." },
-  { t: "Garage Week · Sécurité d'une zone de tri", aw: "Avec Les Alchimistes · équipe Green Guard", d: "2026 · 1 semaine", c: ["emb", "ia"],
+  { t: "Garage Week · Sécurité d'une zone de tri", aw: "Avec Les Alchimistes · équipe Green Guard", d: "2026 · 1 semaine", c: ["emb", "ia", "hack"],
     s: ["Vision par IA", "Capteurs", "Contrôle d'accès", "Barrière motorisée"],
     img: [["assets/garage-week-equipe.jpg", "Avec mon équipe Green Guard et notre prototype de barrière", "center 60%"],
           ["assets/garage-week-alchimistes.jpg", "Le lancement de la Garage Week sur le site des Alchimistes, en équipements de sécurité"]],
@@ -37,7 +83,7 @@ const PROJECTS = [
     p: "Les étudiants étrangers qui arrivent à Toulon manquent de repères et de liens avec les autres étudiants.",
     so: "Un club qui accompagne l'intégration de +30 étudiants étrangers, avec des événements comme l'Écho des cultures à l'ISEN : présentation des pays, mur de photos, atelier de peinture collective.",
     r: "Présidente et co-fondatrice : je pilote le bureau, organise les événements et anime les présentations." },
-  { t: "TetraTHON", aw: "Sprint IA franco-indien · 36 h · Vadodara (Inde)", d: "31 juil. – 2 août 2026", c: ["ia", "soft"],
+  { t: "TetraTHON", aw: "Sprint IA franco-indien · 36 h · Vadodara (Inde)", d: "31 juil. – 2 août 2026", c: ["ia", "soft", "hack"],
     s: ["FastAPI", "XGBoost", "SHAP", "React", "SQL", "GitHub"],
     img: [["assets/tetrathon-certificat.jpg", "Mon certificat de participation au TetraTHON 2026", "center top"],
           ["assets/tetrathon-video.jpg", "Ma présentation vidéo, projetée pendant le TetraTHON"]],
@@ -55,13 +101,13 @@ const PROJECTS = [
     so: "Chaîne Java « from scratch » d'analyse spectrale (FFT 2D) extrayant des centaines de descripteurs pour un MLP.",
     r: "Conception et développement de la chaîne complète." },
   { t: "Battle Boat", aw: "Prix Innovation de la DGA", d: "Déc. 2025 – Mai 2026", c: ["emb"],
-    s: ["Pixhawk", "Arduino", "Python", "C++", "MAVLink"],
+    s: ["Pixhawk", "PX4", "Arduino", "Python", "C++"],
     img: [["assets/dga-ceremonie.jpg", "La remise de notre Prix Innovation de la DGA", "center 75%"],
           ["assets/dga-trophee.jpg", "Notre trophée, remis par la Direction générale de l'armement"]],
     p: "Programmer un bateau autonome pour enchaîner 2 modes d'une course officielle.",
     so: "Architecture logicielle embarquée PX4/Arduino, traitement bas niveau (ESC, servomoteurs) et traitement temps réel de +2 capteurs en Python. Résultat : 80 % d'autonomie en attaque et en défense.",
     r: "Développement de l'architecture logicielle embarquée et du traitement des capteurs." },
-  { t: "NEREI · Ocean Hackathon 2025", aw: "Prix Coup de Cœur · Marine Nationale", d: "Oct. 2025 · 9e édition, Toulon", c: ["ia", "soft"],
+  { t: "NEREI · Ocean Hackathon 2025", aw: "Prix Coup de Cœur · Marine Nationale", d: "Oct. 2025 · 9e édition, Toulon", c: ["ia", "soft", "hack"],
     s: ["Python", "Simulation", "Données météo temps réel", "Data"],
     img: [["assets/ocean-2025-nerei.jpg", "La présentation de notre projet NEREI", "center 70%"],
           ["assets/ocean-2025-resultats.jpg", "L'annonce des résultats de l'Ocean Hackathon 2025"],
@@ -69,7 +115,7 @@ const PROJECTS = [
     p: "Anticiper et organiser une réponse face à une pollution des océans, pour éclairer la décision écologique.",
     so: "Simulation d'un drone de surveillance de la pollution marine, alimentée par des données météo réelles traitées en temps réel.",
     r: "Traitement des données météo en temps réel et intégration dans la simulation." },
-  { t: "Act In Space", aw: "Airbus Defence and Space", d: "Projet en équipe de 4", c: ["emb", "soft"],
+  { t: "Act In Space", aw: "Airbus Defence and Space", d: "Projet en équipe de 4", c: ["emb", "soft", "hack"],
     s: ["Python", "Simulation temps réel"],
     img: [["assets/act-in-space-fusee.jpg", "À mon poste pendant Act In Space, notre architecture au tableau", "center 40%"],
           ["assets/act-in-space-yoga.jpg", "Une pause yoga entre deux sessions de travail"]],
@@ -93,9 +139,10 @@ function openProject(x) {
   const h = el("h3", null, x.t); h.id = "dt";
   dbody.append(h, el("div", "meta", x.d + (x.aw ? " · " + x.aw : "")));
   const dl = el("dl");
-  [["Problème", x.p], ["Solution", x.so], ["Mon rôle", x.r]].forEach(([k, v]) => dl.append(el("dt", null, k), el("dd", null, v)));
+  [["Problème", x.p], ["Solution", x.so], ["Mon rôle", x.r], ["Ce que j'ai appris", x.l]].forEach(([k, v]) => { if (v) dl.append(el("dt", null, k), el("dd", null, v)); });
   const u = chips(x.s); u.style.marginTop = "18px";
   dbody.append(dl, u);
+  if (x.lk) { const p = el("p", "lk"); x.lk.forEach(([href, txt]) => { const a = el("a", null, txt); a.href = href; a.target = "_blank"; a.rel = "noopener"; p.append(a); }); dbody.append(p); }
   if (x.img) { const g = el("div", "gal"); x.img.forEach(([s, a]) => { const f = el("figure"); f.append(pic(s, a, false), el("figcaption", null, a)); g.append(f); }); dbody.append(g); }
   dlg.showModal();
 }
@@ -127,7 +174,7 @@ $("#filters").addEventListener("click", e => {
 renderProjects("all");
 
 /* ---------- Bandeau de technologies ---------- */
-const TECH = ["Java / Spring Boot", "STM32", "Python", "FreeRTOS", "React", "Wi-Fi", "C / C++", "FastAPI", "ESP32", "BLE", "Docker", "XGBoost", "RAG", "PX4 / MAVLink", "Git / GitHub", "Linux", "SQL / PostgreSQL", "Kubernetes", "UART / SPI / CAN / I2C"];
+const TECH = ["Java / Spring Boot", "STM32", "Python", "FreeRTOS", "React", "Wi-Fi", "C / C++", "FastAPI", "ESP32", "BLE", "Docker", "XGBoost", "RAG", "OpenAPI", "PX4", "Keycloak", "RabbitMQ", "Git / GitHub", "Linux", "SQL / PostgreSQL", "Kubernetes", "UART / SPI / CAN / I2C"];
 const mt = $("#mt"); [...TECH, ...TECH].forEach(t => mt.append(el("span", null, t)));
 
 /* ---------- Frise Industrie 1.0 → 4.0 ---------- */
@@ -135,7 +182,7 @@ const ERA = [
   "Mécanisation : la vapeur remplace la force humaine et fait naître l'usine.",
   "Électricité et production de masse : les chaînes de montage changent l'échelle de l'industrie.",
   "Automatisation et informatique : les machines se programment. C'est le principe de mes scripts Python chez Vestige, qui automatisent le suivi de +150 commandes par mois.",
-  "Industrie 4.0 : capteurs, IA et cloud se connectent. C'est là que je travaille : des balises connectées qui surveillent la reprise des incendies, un backend IA qui gère les équipements d'éclairage d'un port, une IA qui vérifie le port des équipements de sécurité, un bateau autonome, un assistant IA de diagnostic."
+  "Industrie 4.0 : capteurs, IA et cloud se connectent. C'est là que je travaille : des balises connectées qui surveillent la reprise des incendies, un backend IA qui gère les équipements d'éclairage d'un port, une IA qui vérifie le port des équipements de sécurité, un bateau autonome, un assistant IA de diagnostic, un assistant RAG pour les mécaniciens de course."
 ];
 const setEra = i => { $$("#era button").forEach((b, k) => b.setAttribute("aria-pressed", String(k === i))); $("#eracap").textContent = ERA[i]; };
 $("#era").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setEra(+b.dataset.i); });
